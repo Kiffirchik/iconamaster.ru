@@ -22,6 +22,8 @@ const expectedArticleTitles = [
 ];
 
 const approvedDocxSources = new Map([
+  ['old-believer-icon-painting', 'docx:old-believer-icon-painting.docx'],
+  ['vasnetsov-icon-painting', 'docx:vasnetsov-icon-painting.docx'],
   ['icon-painting-pigments', 'docx:icon-painting-pigments.docx'],
   ['levkas', 'docx:levkas.docx'],
   ['gold-leaf-gilding', 'docx:gold-leaf-gilding.docx'],
@@ -33,6 +35,10 @@ const approvedDocxSources = new Map([
   ['peshekhonov-icon-painting', 'docx:peshekhonov-icon-painting.docx'],
   ['history-of-cast-icons', 'docx:history-of-cast-icons.docx'],
   ['cast-crosses', 'docx:cast-crosses.docx'],
+]);
+const approvedMasterkrasokSources = new Map([
+  ['porcelain-icon-oklads', 'https://masterkrasok.ru/blogs/farforovoe-kruzhevo-i-teplo-reznogo-dereva-unikalnye-oklady'],
+  ['precious-icon-oklads', 'https://masterkrasok.ru/blogs/vozrozhdenie-uzorochnogo-velikolepiya-dragocennye-oklady'],
 ]);
 
 const expectedPagePaths = [
@@ -176,7 +182,8 @@ test('pages and articles contain only non-empty ordered structured blocks', asyn
     assert.ok(
       record.sourceUrl.startsWith('https://iconamaster.cargo.site/')
         || record.sourceUrl.startsWith('https://dzen.ru/a/')
-        || (articles.includes(record) && approvedDocxSources.get(record.slug) === record.sourceUrl),
+        || (articles.includes(record) && approvedDocxSources.get(record.slug) === record.sourceUrl)
+        || (articles.includes(record) && approvedMasterkrasokSources.get(record.slug) === record.sourceUrl),
       record.slug,
     );
     assert.ok(record.sections.length > 0, record.slug);
@@ -433,13 +440,14 @@ test('pinned cover encoder and derivative contract rejects identity and checksum
 });
 
 test('article cards use smaller derived covers while full originals and disk bijection remain intact', async () => {
-  const [pages, articles, report, fixture, dzenReport, docxReport] = await Promise.all([
+  const [pages, articles, report, fixture, dzenReport, docxReport, masterkrasokReport] = await Promise.all([
     json('../../public/content/pages.json'),
     json('../../public/content/articles.json'),
     json('../../reports/editorial-migration.json'),
     json('../fixtures/migration/editorial-cover-assets.json'),
     json('../../reports/dzen-import.json'),
     json('../../reports/docx-import.json'),
+    json('../../reports/masterkrasok-import.json'),
   ]);
   const originalsBySrc = new Map(report.assets.map((asset) => [asset.src, asset]));
   const coversByOwner = new Map((report.coverAssets ?? []).map((asset) => [asset.ownerSlug, asset]));
@@ -503,6 +511,7 @@ test('article cards use smaller derived covers while full originals and disk bij
     ...report.coverAssets.map(({ src }) => src),
     ...dzenReport.assets.map(({ src }) => src),
     ...docxReport.assets.map(({ src }) => src),
+    ...masterkrasokReport.assets.map(({ src }) => src),
   ].toSorted();
   assert.deepEqual(actualDiskFiles, expectedDiskFiles);
   assert.equal(pages.length, 8);
@@ -546,7 +555,7 @@ test('durable editorial report accounts for exclusions, omissions, encoding and 
   assert.equal(report.schemaVersion, 1);
   assert.deepEqual(report.summary.records, {
     pages: 8,
-    articles: 21,
+    articles: 25,
     videos: 6,
     contacts: 1,
   });

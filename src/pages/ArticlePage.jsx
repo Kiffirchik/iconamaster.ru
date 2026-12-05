@@ -2,6 +2,7 @@ import { ContentSections } from '../components/ContentSections.jsx';
 
 export function ArticlePage({ article, onNavigate }) {
   const introduction = article.intro || article.summary || article.excerpt;
+  const isMasterkrasokArticle = article.sourceUrl?.startsWith('https://masterkrasok.ru/blogs/');
 
   return (
     <main id="main-content" className="article-page editorial-page">
@@ -20,6 +21,11 @@ export function ArticlePage({ article, onNavigate }) {
         {article.sourceUrl?.startsWith('https://dzen.ru/') ? (
           <p className="editorial-page__source">
             Материал также опубликован в <a href={article.sourceUrl} target="_blank" rel="noreferrer">Дзене</a>.
+          </p>
+        ) : null}
+        {isMasterkrasokArticle ? (
+          <p className="editorial-page__source">
+            Материал также опубликован на сайте <a href={article.sourceUrl} target="_blank" rel="noreferrer">«Мастер Красок»</a>.
           </p>
         ) : null}
         {article.slug === 'restoration-murals-cleaning' ? (

@@ -539,11 +539,11 @@ test('clean checkout content, aliases, ownership inventories, and local assets p
     icons: 99,
     publishedIcons: 97,
     pages: 8,
-    articles: 21,
+    articles: 25,
     videos: 6,
     aliases: 124,
-    referencedAssets: 484,
-    ownedAssets: 484,
+    referencedAssets: 535,
+    ownedAssets: 535,
   });
 });
 

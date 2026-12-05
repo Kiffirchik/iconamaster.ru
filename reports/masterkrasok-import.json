@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "articles": [
+    {
+      "slug": "porcelain-icon-oklads",
+      "sourceUrl": "https://masterkrasok.ru/blogs/farforovoe-kruzhevo-i-teplo-reznogo-dereva-unikalnye-oklady",
+      "assetCount": 7
+    },
+    {
+      "slug": "precious-icon-oklads",
+      "sourceUrl": "https://masterkrasok.ru/blogs/vozrozhdenie-uzorochnogo-velikolepiya-dragocennye-oklady",
+      "assetCount": 7
+    }
+  ],
+  "assets": [
+    {
+      "src": "/assets/articles/masterkrasok/porcelain-icon-oklads-1.jpg",
+      "alt": "Фарфоровые оклады Московской иконописной мастерской — фото 1",
+      "width": 1000,
+      "height": 707,
+      "bytes": 95130,
+      "sha256": "2abef751710717e4ba31efe64f80bf7e5decad3453feddbc34c790ab22a0cf87",
+      "provenance": "masterkrasok-publication-image",
+      "sourceRef": "https://files.masterkrasok.ru/blog/36032a17-7fbc-4045-a586-1a6cb3840290.jpg",
+      "ownerType": "article",
+      "ownerSlug": "porcelain-icon-oklads",
+      "order": 1
+    },
+    {
+      "src": "/assets/articles/masterkrasok/porcelain-icon-oklads-2.jpg",
+      "alt": "Фарфоровые оклады Московской иконописной мастерской — фото 2",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 250410,
+      "sha256": "89331f147307e6d46b4a8d25ebb286a17dbedd3ff09c3f08050a5b90c94c39a4",
+      "provenance": "masterkrasok-publication-image",
+      "sourceRef": "https://files.masterkrasok.ru/blog/68a8c7f7-cb7b-4ce1-8be0-98b276020440.jpg",
+      "ownerType": "article",
+      "ownerSlug": "porcelain-icon-oklads",
+      "order": 2
+    },
+    {
+      "src": "/assets/articles/masterkrasok/porcelain-icon-oklads-3.jpg",
+      "alt": "Фарфоровые оклады Московской иконописной мастерской — фото 3",
+      "width": 1000,
+      "height": 1107,
+      "bytes": 213366,
+      "sha256": "a2054d3709cab705b4604cad504a20904539887492a007ccca8c5e0b0b4027af",
+      "provenance": "masterkrasok-publication-image",
+      "sourceRef": "https://files.masterkrasok.ru/blog/d239d388-1734-4c76-ac68-eba7d0a8d05b.jpg",
+      "ownerType": "article",
+      "ownerSlug": "porcelain-icon-oklads",
+      "order": 3
+    },
+    {
+      "src": "/assets/articles/masterkrasok/porcelain-icon-oklads-4.jpg",
+      "alt": "Фарфоровые оклады Московской иконописной мастерской — фото 4",
+      "width": 647,
+      "height": 738,
+      "bytes": 121269,
+      "sha256": "0529df5f815a67af8e0af7ea6226ac0afb2eb20817f1bd897c95c01fd4fd47be",
+      "provenance": "masterkrasok-publication-image",
+      "sourceRef": "https://files.masterkrasok.ru/blog/558b3341-b041-466b-8e9e-b1ee5f7f37e8.jpg",
+      "ownerType": "article",
+      "ownerSlug": "porcelain-icon-oklads",
+      "order": 4
+    },
+    {
+      "src": "/assets/articles/masterkrasok/porcelain-icon-oklads-5.jpg",
+      "alt": "Фарфоровые оклады Московской иконописной мастерской — фото 5",
+      "width": 1000,
+      "height": 1178,
+      "bytes": 189130,
+      "sha256": "ac43a7dfd4d57c939cb665144549503286ec2d7c25cc9295985b09fbe1bc1820",
+      "provenance": "masterkrasok-publication-image",
+      "sourceRef": "https://files.masterkrasok.ru/blog/0a018759-7504-427b-bf87-af2ce647440f.jpg",
+      "ownerType": "article",
+      "ownerSlug": "porcelain-icon-oklads",
+      "order": 5
+    },
+    {
+      "src": "/assets/articles/masterkrasok/porcelain-icon-oklads-6.jpg",
+      "alt": "Фарфоровые оклады Московской иконописной мастерской — фото 6",
+      "width": 1000,
+      "height": 707,
+      "bytes": 93903,
+      "sha256": "03c7d6c3c3df9c69e719560c42eb57dce2283ffda0c62fc40f75db58f2ddd941",
+      "provenance": "masterkrasok-publication-image",
+      "sourceRef": "https://files.masterkrasok.ru/blog/e8be0ae2-0839-42fd-80db-20ac5ac5d3e3.jpg",
+      "ownerType": "article",
+      "ownerSlug": "porcelain-icon-oklads",
+      "order": 6
+    },
+    {
+      "src": "/assets/articles/masterkrasok/porcelain-icon-oklads-7.jpg",
+      "alt": "Фарфоровые оклады Московской иконописной мастерской — фото 7",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 308311,
+      "sha256": "cadd1bec6732d145b9fb88a173d7b562c1eda9f1f16a83d99b46017ce45a5c36",
+      "provenance": "masterkrasok-publication-image",
+      "sourceRef": "https://files.masterkrasok.ru/blog/7fea4d5f-8514-4d70-a81b-89a3fe6afb53.jpg",
+      "ownerType": "article",
+      "ownerSlug": "porcelain-icon-oklads",
+      "order": 7
+    },
+    {
+      "src": "/assets/articles/masterkrasok/precious-icon-oklads-1.jpg",
+      "alt": "Драгоценные оклады Московской иконописной мастерской — фото 1",
+      "width": 1000,
+      "height": 1216,
+      "bytes": 298678,
+      "sha256": "c5032e34fe3afa57082b33de38cf7421ff14686ecd5637cc873427b5c09324b4",
+      "provenance": "masterkrasok-publication-image",
+      "sourceRef": "https://files.masterkrasok.ru/blog/1c9854bb-f1c2-447c-8544-d8c0023ce273.jpg",
+      "ownerType": "article",
+      "ownerSlug": "precious-icon-oklads",
+      "order": 1
+    },
+    {
+      "src": "/assets/articles/masterkrasok/precious-icon-oklads-2.jpg",
+      "alt": "Драгоценные оклады Московской иконописной мастерской — фото 2",
+      "width": 1000,
+      "height": 707,
+      "bytes": 137199,
+      "sha256": "472bc7a2f501b14d83671b4bd3e5477d91ea28a8d76af4233911c32401ea143a",
+      "provenance": "masterkrasok-publication-image",
+      "sourceRef": "https://files.masterkrasok.ru/blog/34191ad1-e6e0-407e-80a3-554cf2806c47.jpg",
+      "ownerType": "article",
+      "ownerSlug": "precious-icon-oklads",
+      "order": 2
+    },
+    {
+      "src": "/assets/articles/masterkrasok/precious-icon-oklads-3.jpg",
+      "alt": "Драгоценные оклады Московской иконописной мастерской — фото 3",
+      "width": 1000,
+      "height": 707,
+      "bytes": 113054,
+      "sha256": "02442a4bffab852f794e574445c1be2298026f638434a5a6f83969734bbe3043",
+      "provenance": "masterkrasok-publication-image",
+      "sourceRef": "https://files.masterkrasok.ru/blog/a973c757-fa97-4cf3-ba5a-31ab14073c02.jpg",
+      "ownerType": "article",
+      "ownerSlug": "precious-icon-oklads",
+      "order": 3
+    },
+    {
+      "src": "/assets/articles/masterkrasok/precious-icon-oklads-4.jpg",
+      "alt": "Драгоценные оклады Московской иконописной мастерской — фото 4",
+      "width": 1000,
+      "height": 1286,
+      "bytes": 348501,
+      "sha256": "b2d7ec9e824fd5e85387cc27089f0e01246e06bb17f3d383559e2bed5b994745",
+      "provenance": "masterkrasok-publication-image",
+      "sourceRef": "https://files.masterkrasok.ru/blog/b8236d14-0f4a-4e48-8d03-5891ab5fd8ad.jpg",
+      "ownerType": "article",
+      "ownerSlug": "precious-icon-oklads",
+      "order": 4
+    },
+    {
+      "src": "/assets/articles/masterkrasok/precious-icon-oklads-5.jpg",
+      "alt": "Драгоценные оклады Московской иконописной мастерской — фото 5",
+      "width": 1000,
+      "height": 707,
+      "bytes": 148539,
+      "sha256": "2dce6d5765834c3b1a7dba5722d3917b9599fcaa8e13b945928bf7e1cbc15bad",
+      "provenance": "masterkrasok-publication-image",
+      "sourceRef": "https://files.masterkrasok.ru/blog/c9f01987-ebfd-47e1-93a3-25b7085ec5b7.jpg",
+      "ownerType": "article",
+      "ownerSlug": "precious-icon-oklads",
+      "order": 5
+    },
+    {
+      "src": "/assets/articles/masterkrasok/precious-icon-oklads-6.jpg",
+      "alt": "Драгоценные оклады Московской иконописной мастерской — фото 6",
+      "width": 1000,
+      "height": 707,
+      "bytes": 108849,
+      "sha256": "1f222d6ba09d26479ab34c3ecd1f24de3d4c0fab14ddc923e6b8be1ec0975f4c",
+      "provenance": "masterkrasok-publication-image",
+      "sourceRef": "https://files.masterkrasok.ru/blog/bd8712c3-0b8c-4a50-b3e5-49793c3c5593.jpg",
+      "ownerType": "article",
+      "ownerSlug": "precious-icon-oklads",
+      "order": 6
+    },
+    {
+      "src": "/assets/articles/masterkrasok/precious-icon-oklads-7.jpg",
+      "alt": "Драгоценные оклады Московской иконописной мастерской — фото 7",
+      "width": 1000,
+      "height": 707,
+      "bytes": 190858,
+      "sha256": "ff67891ddd39ad7c4f7d3a4d6ef2af85e31bd5a46e4837894cee798437585b32",
+      "provenance": "masterkrasok-publication-image",
+      "sourceRef": "https://files.masterkrasok.ru/blog/3dc46195-9174-4819-8a20-f0c1c7485b24.jpg",
+      "ownerType": "article",
+      "ownerSlug": "precious-icon-oklads",
+      "order": 7
+    }
+  ]
+}

@@ -28,6 +28,8 @@ const STATIC_ALIASES = {
   '/VIDEO': '/video',
 };
 const APPROVED_DOCX_ARTICLE_SOURCES = new Map([
+  ['old-believer-icon-painting', 'docx:old-believer-icon-painting.docx'],
+  ['vasnetsov-icon-painting', 'docx:vasnetsov-icon-painting.docx'],
   ['icon-painting-pigments', 'docx:icon-painting-pigments.docx'],
   ['levkas', 'docx:levkas.docx'],
   ['gold-leaf-gilding', 'docx:gold-leaf-gilding.docx'],
@@ -39,6 +41,10 @@ const APPROVED_DOCX_ARTICLE_SOURCES = new Map([
   ['peshekhonov-icon-painting', 'docx:peshekhonov-icon-painting.docx'],
   ['history-of-cast-icons', 'docx:history-of-cast-icons.docx'],
   ['cast-crosses', 'docx:cast-crosses.docx'],
+]);
+const APPROVED_MASTERKRASOK_ARTICLE_SOURCES = new Map([
+  ['porcelain-icon-oklads', 'https://masterkrasok.ru/blogs/farforovoe-kruzhevo-i-teplo-reznogo-dereva-unikalnye-oklady'],
+  ['precious-icon-oklads', 'https://masterkrasok.ru/blogs/vozrozhdenie-uzorochnogo-velikolepiya-dragocennye-oklady'],
 ]);
 const EXCLUDED_ARTICLE_PATH = '/IKONY-V-OKLADAK-TRADITIY-I-ISTORIY';
 const RAW_HTML = /<(?:\/?[A-Za-z][^>]*|!DOCTYPE[^>]*)>/iu;
@@ -141,8 +147,12 @@ function validatePublicationRecord(record, fields, label, errors, allowDzen = fa
     errors.push(`${label} field order must be a positive integer`);
   }
   const approvedDocument = fields === ARTICLE_FIELDS
+    && APPROVED_DOCX_ARTICLE_SOURCES.has(record.slug)
     && APPROVED_DOCX_ARTICLE_SOURCES.get(record.slug) === record.sourceUrl;
-  if (!isCanonicalSourceUrl(record.sourceUrl) && !(allowDzen && isCanonicalDzenArticleSourceUrl(record.sourceUrl)) && !approvedDocument) {
+  const approvedPublication = fields === ARTICLE_FIELDS
+    && APPROVED_MASTERKRASOK_ARTICLE_SOURCES.has(record.slug)
+    && APPROVED_MASTERKRASOK_ARTICLE_SOURCES.get(record.slug) === record.sourceUrl;
+  if (!isCanonicalSourceUrl(record.sourceUrl) && !(allowDzen && isCanonicalDzenArticleSourceUrl(record.sourceUrl)) && !approvedDocument && !approvedPublication) {
     errors.push(allowDzen
       ? `${label} field sourceUrl must be an approved HTTPS publication URL or imported document reference`
       : `${label} field sourceUrl must be an HTTPS iconamaster.cargo.site URL`);
@@ -1012,7 +1022,8 @@ export async function verifyProject(projectRoot = new URL('../', import.meta.url
   const combinedEditorialReport = {
     ...editorialReport,
     assets: [...(editorialReport.assets ?? []), ...(dzenReport.assets ?? []),
-      ...(await readJson(path.join(projectDirectory, 'reports', 'docx-import.json'))).assets],
+      ...(await readJson(path.join(projectDirectory, 'reports', 'docx-import.json'))).assets,
+      ...(await readJson(path.join(projectDirectory, 'reports', 'masterkrasok-import.json'))).assets],
   };
   validateSourceOwnershipFixture(editorialReport, sourceFixture, errors);
   const ownedFiles = validateOwnedMetadata(iconManifest, combinedEditorialReport, coverFixture, errors);
@@ -1068,6 +1079,10 @@ export async function verifyProject(projectRoot = new URL('../', import.meta.url
         { slug: 'icon-painting-pigments', published: true },
         { slug: 'levkas', published: true },
         { slug: 'gold-leaf-gilding', published: true },
+        { slug: 'old-believer-icon-painting', published: true },
+        { slug: 'vasnetsov-icon-painting', published: true },
+        { slug: 'porcelain-icon-oklads', published: true },
+        { slug: 'precious-icon-oklads', published: true },
       ],
       videos: [
         ...localVideos.map(({ id }) => ({ provider: 'local', id, published: true })),

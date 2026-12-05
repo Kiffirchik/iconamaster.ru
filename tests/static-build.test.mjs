@@ -210,11 +210,11 @@ test('static build publishes every canonical page with crawlable Russian SEO met
 
   assert.equal(publishedIcons.length, 97, 'current bundle preserves two owner-hidden icons');
   assert.equal(publishedPages.length, 8, 'current bundle must publish 8 standard pages');
-  assert.equal(publishedArticles.length, 21, 'current bundle must publish 21 article pages');
+  assert.equal(publishedArticles.length, 25, 'current bundle must publish 25 article pages');
   assert.equal(hasVideo, true, 'current bundle must publish its video page');
   assert.equal(hasContacts, true, 'current bundle must publish its contacts page');
   assert.equal(expectedRouteCount, canonicalPaths.length, 'canonical paths must derive from published bundle records');
-  assert.equal(canonicalPaths.length, 132, 'current bundle must publish 132 canonical routes');
+  assert.equal(canonicalPaths.length, 136, 'current bundle must publish 136 canonical routes');
 
   const canonicalUrls = [];
   for (const pathname of canonicalPaths) {
@@ -236,11 +236,11 @@ test('static build publishes every canonical page with crawlable Russian SEO met
     canonicalUrls.push(url);
   }
 
-  assert.equal(new Set(canonicalUrls).size, 132, 'canonical pages must emit 132 unique canonical URLs');
+  assert.equal(new Set(canonicalUrls).size, 136, 'canonical pages must emit 136 unique canonical URLs');
 
   const sitemap = await readFile(path.join(clientRoot, 'sitemap.xml'), 'utf8');
   const urls = sitemapUrls(sitemap);
-  assert.equal(urls.length, 132, 'sitemap must contain every canonical URL exactly once');
+  assert.equal(urls.length, 136, 'sitemap must contain every canonical URL exactly once');
   assert.deepEqual(new Set(urls), new Set(canonicalUrls));
   for (const alias of Object.keys(bundle.aliases)) {
     assert.ok(!urls.includes(new URL(alias, `${siteUrl}/`).href), `sitemap must not include alias ${alias}`);

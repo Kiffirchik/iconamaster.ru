@@ -31,9 +31,9 @@
     {
       "id": "articles",
       "path": "public/content/articles.json",
-      "records": 21,
-      "bytes": 580685,
-      "sha256": "4e25fbc091f4e7046e16b8d7ff884f69bbe331387f70ce0f10f5463a3c9210e9"
+      "records": 25,
+      "bytes": 739980,
+      "sha256": "d9ef3e3a1d5e54e7bf054d27df4e94773567e151d6d640c97af1b8ebb5fe3413"
     },
     {
       "id": "videos",
@@ -60,7 +60,7 @@
   "summary": {
     "records": {
       "pages": 8,
-      "articles": 21,
+      "articles": 25,
       "videos": 6,
       "contacts": 1
     },
