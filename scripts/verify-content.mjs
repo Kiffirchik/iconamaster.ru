@@ -1055,7 +1055,7 @@ export async function verifyProject(projectRoot = new URL('../', import.meta.url
   }
   diskFiles.delete('/assets/icons/manifest.json');
 
-  const referencedFiles = new Set([homeContent.blessing.image]);
+  const referencedFiles = new Set(homeContent.blessing.certificates.map(({ image }) => image));
   errors.push(...verifyContent(bundle, diskFiles, {
     referencedFiles,
     expected: {

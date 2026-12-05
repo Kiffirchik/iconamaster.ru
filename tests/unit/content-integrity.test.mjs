@@ -542,8 +542,8 @@ test('clean checkout content, aliases, ownership inventories, and local assets p
     articles: 25,
     videos: 6,
     aliases: 124,
-    referencedAssets: 535,
-    ownedAssets: 535,
+    referencedAssets: 536,
+    ownedAssets: 536,
   });
 });
 

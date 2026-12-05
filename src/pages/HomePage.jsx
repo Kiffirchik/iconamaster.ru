@@ -181,15 +181,24 @@ export function HomePage({ icons = [], articles = [], onNavigate }) {
       </section>
 
       <section className="home-section home-blessing" aria-labelledby="blessing-title">
-        <a className="home-blessing__image" href={homeContent.blessing.image} target="_blank" rel="noopener noreferrer" aria-label="Открыть полный снимок Патриаршей грамоты (новая вкладка)">
-          <img src={homeContent.blessing.image} alt="Патриаршая грамота коллективу Московской иконописной мастерской, 14 мая 2007 года" width="1007" height="1600" loading="lazy" />
-        </a>
-        <div>
-          <p className="eyebrow">14 мая 2007 года</p>
+        <div className="home-blessing__heading">
           <h2 id="blessing-title">{homeContent.blessing.title}</h2>
           <p>{homeContent.blessing.text}</p>
-          <a href={homeContent.blessing.image} target="_blank" rel="noopener noreferrer">Рассмотреть грамоту ↗</a>
         </div>
+        <ul className="home-blessing__documents" role="list">
+          {homeContent.blessing.certificates.map(({ image, width, height, date, dateLabel, recipient, linkLabel }) => (
+            <li key={image}>
+              <a className="home-blessing__document" href={image} target="_blank" rel="noopener noreferrer" aria-label={linkLabel}>
+                <span className="home-blessing__image">
+                  <img src={image} alt="" width={width} height={height} loading="lazy" />
+                </span>
+                <time dateTime={date}>{dateLabel}</time>
+                <h3>{recipient}</h3>
+                <span className="home-blessing__view-full">Рассмотреть ↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {featuredArticles.length ? (

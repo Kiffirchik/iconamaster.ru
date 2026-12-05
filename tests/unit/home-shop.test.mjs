@@ -94,7 +94,8 @@ test('homepage defaults to every in-stock work, keeps the curated lead and lazil
     assert.ok(!slugs.includes(icon.slug), `${icon.slug} is excluded by the default filter`);
   }
   assert.match(html, /Образ \/ святой/u);
-  assert.match(html, /href="\/assets\/workshop\/blessing-2007.jpeg"/u);
+  assert.match(html, /href="\/assets\/workshop\/blessing-2006\.jpeg" target="_blank"/u);
+  assert.match(html, /href="\/assets\/workshop\/blessing-2007\.jpeg" target="_blank"/u);
   const collectionHtml = renderToStaticMarkup(h(CollectionPage, { icons }));
   assert.match(collectionHtml, /Образ \/ святой/u);
   assert.equal((collectionHtml.match(/<article class="icon-card/g) ?? []).length, 97);
