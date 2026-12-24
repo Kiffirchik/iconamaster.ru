@@ -20,10 +20,12 @@ if ($files) {
 <?php if ($error): ?><p class="error">Часть заявок не удалось прочитать. Обратитесь к администратору сайта.</p><?php endif; ?>
 <?php if (!$records): ?><p>Заявок пока нет.</p><?php endif; ?>
 <?php foreach ($records as $record): ?><section class="visibility-panel">
-<h2><?=oq_escape($record['reference'])?> · <?=oq_escape($record['icon']['title'])?></h2>
-<p><?=oq_escape(gmdate('d.m.Y H:i',$record['createdAt']+10800))?> · <?=oq_escape($record['icon']['price'])?></p>
+<?php $commission=!empty($record['commission']); ?>
+<h2><?=oq_escape($record['reference'])?> · <?=$commission?'Написание иконы на заказ':oq_escape($record['icon']['title'])?></h2>
+<p><?=oq_escape(gmdate('d.m.Y H:i',$record['createdAt']+10800))?> · <?=$commission?'Стоимость по согласованию':oq_escape($record['icon']['price'])?></p>
 <p><strong><?=oq_escape($record['name'])?></strong><br><?=oq_escape($record['contact'])?></p>
 <?php if ($record['message']!==''): ?><p><?=nl2br(oq_escape($record['message']))?></p><?php endif; ?>
 <p class="<?=empty($record['notificationAcceptedAt'])?'error':'success'?>"><?=empty($record['notificationAcceptedAt'])?'Письмо не отправлено. Свяжитесь с посетителем по указанному контакту.':'Уведомление передано почтовому серверу.'?></p>
-<a href="/icons/<?=oq_escape($record['icon']['slug'])?>" target="_blank" rel="noopener">Открыть икону ↗</a>
+<?php if ($commission): ?><a href="/ikony-na-zakaz" target="_blank" rel="noopener">Иконы на заказ ↗</a>
+<?php else: ?><a href="/icons/<?=oq_escape($record['icon']['slug'])?>" target="_blank" rel="noopener">Открыть икону ↗</a><?php endif; ?>
 </section><?php endforeach; ?></main></body></html>

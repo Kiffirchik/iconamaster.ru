@@ -61,10 +61,20 @@ const bundle = {
   aliases: { '/old-page': '/workshop' },
 };
 
+test('the commission page describes a service and does not advertise a catalogue price', () => {
+  const seo = buildSeoDescriptor('/ikony-na-zakaz', bundle);
+  assert.equal(seo.canonical, 'https://iconamaster.ru/ikony-na-zakaz');
+  assert.equal(seo.openGraph.image, 'https://iconamaster.ru/assets/workshop/iconographer-at-work.jpeg');
+  assert.match(seo.title, /Иконы на заказ/u);
+  assert.match(JSON.stringify(seo.structuredData), /"Service"/u);
+  assert.doesNotMatch(JSON.stringify(seo.structuredData), /"Product"|"Offer"/u);
+});
+
 test('lists only published canonical paths in content order', () => {
   assert.deepEqual(listCanonicalPaths(bundle), [
     '/',
     '/collection',
+    '/ikony-na-zakaz',
     '/privacy',
     '/icons/first-icon',
     '/icons/second-icon',

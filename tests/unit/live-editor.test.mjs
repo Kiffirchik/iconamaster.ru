@@ -22,8 +22,8 @@ test('visibility boundaries include the whole card and its image, not only its t
 test('MTW publishes the live Sitemap index and dispatches icon aliases through PHP', async context => {
   const root=await mkdtemp(path.join(tmpdir(),'iconamaster-visibility-'));
   context.after(()=>rm(root,{recursive:true,force:true}));
-  for(const dir of ['content','collection','articles'])await mkdir(path.join(root,dir));
-  for(const route of ['','collection','articles'])await writeFile(path.join(root,route,'index.html'),'<main><h1>Site</h1></main>');
+  for(const dir of ['content','collection','ikony-na-zakaz','articles'])await mkdir(path.join(root,dir));
+  for(const route of ['','collection','ikony-na-zakaz','articles'])await writeFile(path.join(root,route,'index.html'),'<main><h1>Site</h1></main>');
   for(const kind of ['icons','articles'])await writeFile(path.join(root,'content',kind+'.json'),'[]');
   const aliases = {
     '/OLD.ICON': '/icons/sample',
@@ -45,6 +45,7 @@ test('MTW publishes the live Sitemap index and dispatches icon aliases through P
   assert.doesNotMatch(index,/<url>/);
   assert.match(await readFile(path.join(root,'robots.txt'),'utf8'),/Sitemap: https:\/\/iconamaster.ru\/content-sitemap.php/);
   const rewrites = await readFile(path.join(root,'.htaccess'),'utf8');
+  assert.ok(rewrites.includes('content-page.php?route=/ikony-na-zakaz [L]'));
   assert.ok(rewrites.includes('RewriteRule ^OLD\\.ICON$ content-page.php?icon_alias=1 [L]'));
   assert.ok(rewrites.includes('RewriteRule ^OLD-HIDDEN$ content-page.php?icon_alias=1 [L]'));
   assert.ok(!rewrites.includes(oldIconRule));

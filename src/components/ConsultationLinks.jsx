@@ -14,7 +14,7 @@ export function ConsultationLinks({ iconTitle, compact = false, includeViewing =
   return (
     <div className={`consultation-links${compact ? ' consultation-links--compact' : ''}`}>
       {links.whatsapp ? (
-        <a className="button button--primary" href={whatsappHref} target="_blank" rel="noreferrer" onClick={() => {
+        <a className={topic === 'commission' ? 'button button--quiet' : 'button button--primary'} href={whatsappHref} target="_blank" rel="noreferrer" onClick={() => {
           if (topic === 'murals') trackGoal('murals_consultation');
           trackGoal('contact_whatsapp');
         }}>

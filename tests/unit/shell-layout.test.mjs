@@ -44,11 +44,12 @@ test('header renders canonical same-tab links and a native workshop disclosure',
 
   const topLinks = [...navigationMarkup.matchAll(/<a[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
     .map(([, href, label]) => [label, href])
-    .filter(([, href]) => ['/', '/collection', '/restoration', '/articles', '/video', '/contacts'].includes(href));
+    .filter(([, href]) => ['/', '/collection', '/ikony-na-zakaz', '/restoration', '/articles', '/video', '/contacts'].includes(href));
 
   assert.deepEqual(topLinks, [
     ['Главная', '/'],
     ['Иконы в наличии', '/collection'],
+    ['Иконы на заказ', '/ikony-na-zakaz'],
     ['Реставрация', '/restoration'],
     ['Статьи', '/articles'],
     ['Видео', '/video'],

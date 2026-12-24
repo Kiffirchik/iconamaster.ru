@@ -41,6 +41,17 @@ $bad=$input; $bad['name']=array('not text'); oq_rejects($root,$state,$bad,'rejec
 $bad=$input; $bad['message']=str_repeat('x',2001); oq_rejects($root,$state,$bad,'reject oversized comments');
 $bad=$input; $bad['requestId']='../outside'; oq_rejects($root,$state,$bad,'reject request ID path traversal');
 $bad=$input; $bad['to']='outsider@example.test'; oq_rejects($root,$state,$bad,'reject client-supplied recipients');
+$custom=$input; unset($custom['slug']); $custom['commission']=true;
+$custom['requestId']=str_repeat('c',32); $custom['message']='Хочу заказать венчальную пару.';
+$created=oq_accept($root,$state,$custom,'127.0.0.3','oq_fake_mail');
+$saved=oq_read($state.'/requests/'.$custom['requestId'].'.json');
+$body=base64_decode($GLOBALS['oq_messages'][1][2]);
+oq_check($created['ok'] && $saved['commission'] && $saved['icon']===null && $saved['message']===$custom['message'], 'commission stored separately without a catalogue product');
+oq_check(strpos($body,'https://iconamaster.ru/ikony-na-zakaz')!==false && strpos($body,$custom['message'])!==false && strpos($body,'Цена на сайте')===false, 'commission notification uses the service page and the customer brief');
+$repeat=oq_accept($root,$state,$custom,'127.0.0.3','oq_fake_mail');
+oq_check($created['reference']===$repeat['reference'] && count($GLOBALS['oq_messages'])===2,'retrying a commission does not resend mail');
+$bad=$custom; $bad['slug']='hidden-icon'; oq_rejects($root,$state,$bad,'reject mixed catalogue and commission request');
+$bad=$custom; $bad['commission']='true'; oq_rejects($root,$state,$bad,'reject non-boolean commission flag');
 $GLOBALS['oq_mail_fails']=true;
 $failed=$input; $failed['requestId']=str_repeat('b',32); $failed['contact']='+7 (999) 123-45-67';
 $failure=oq_accept($root,$state,$failed,'127.0.0.2','oq_fake_mail');

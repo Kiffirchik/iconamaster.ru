@@ -164,7 +164,7 @@ export function HomePage({ icons = [], articles = [], onNavigate }) {
           </div>
         )}
         <div className="home-sale__footer">
-          <p>Все работы в виде сетки — в полном каталоге.</p>
+          <p>Ищете другой образ? <a href="/ikony-na-zakaz" onClick={(event) => follow(event, '/ikony-na-zakaz')}>Закажите икону в мастерской →</a></p>
           <a className="button button--quiet" href="/collection" onClick={(event) => follow(event, '/collection')}>Перейти в каталог</a>
         </div>
       </section>

@@ -6,18 +6,18 @@ import { canRequestIcon, orderRequestApi, validateOrderFields } from '../lib/ord
 import { trackGoal } from '../lib/analytics.js';
 import { IconPrice } from './IconPrice.jsx';
 
-export function OrderRequestButton({ icon, className = '' }) {
+export function OrderRequestButton({ icon, className = '', commission = false, initialMessage = '', label }) {
   const [open, setOpen] = useState(false);
-  if (!canRequestIcon(icon)) return null;
+  if (!commission && !canRequestIcon(icon)) return null;
   return <>
     <button type="button" className={`button button--primary ${className}`} aria-haspopup="dialog" onClick={() => setOpen(true)}>
-      Заказать икону
+      {label || (commission ? 'Обсудить заказ' : 'Заказать икону')}
     </button>
-    {open && <OrderRequestDialog icon={icon} onClose={() => setOpen(false)} />}
+    {open && <OrderRequestDialog icon={icon} commission={commission} initialMessage={initialMessage} onClose={() => setOpen(false)} />}
   </>;
 }
 
-export function OrderRequestDialog({ icon, onClose }) {
+export function OrderRequestDialog({ icon, commission = false, initialMessage = '', onClose }) {
   const id = useId();
   const dialogRef = useRef(null);
   const nameRef = useRef(null);
@@ -29,7 +29,7 @@ export function OrderRequestDialog({ icon, onClose }) {
   const [result, setResult] = useState(null);
   const { bundle } = useContent();
   const contacts = bundle?.contacts ?? {};
-  const links = buildContactLinks(contacts, icon.title);
+  const links = buildContactLinks(contacts, icon?.title, commission ? 'commission' : undefined);
 
   useEffect(() => {
     const opener = document.activeElement;
@@ -63,7 +63,8 @@ export function OrderRequestDialog({ icon, onClose }) {
     const controller = new AbortController(); submittingRef.current = controller;
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await orderRequestApi({ ...fields, slug: icon.slug, website: form.get('website') || '', csrf: session.csrf, requestId: session.requestId }, { signal: controller.signal });
+      const request = commission ? { commission: true } : { slug: icon.slug };
+      const response = await orderRequestApi({ ...fields, ...request, website: form.get('website') || '', csrf: session.csrf, requestId: session.requestId }, { signal: controller.signal });
       setResult(response);
       if (!response.preview) trackGoal('order_request_sent');
     } catch (failure) {
@@ -77,19 +78,27 @@ export function OrderRequestDialog({ icon, onClose }) {
     onCancel={(event) => { event.preventDefault(); if (!submitting) onClose(); }}>
     <button className="order-dialog__close" type="button" aria-label="Закрыть форму заказа" onClick={onClose} disabled={submitting}>×</button>
     <p className="eyebrow">Связаться с мастерской</p>
-    <h2 id={`${id}-title`}>Заказать икону</h2>
-    <div className="order-dialog__icon"><strong>{icon.title}</strong><IconPrice icon={icon} /></div>
+    <h2 id={`${id}-title`}>{commission ? 'Икона на заказ' : 'Заказать икону'}</h2>
+    {!commission && <div className="order-dialog__icon"><strong>{icon.title}</strong><IconPrice icon={icon} /></div>}
     {result ? <div className="order-dialog__result" role="status" tabIndex={-1} ref={resultRef}>
       <h3>{result.preview ? 'Форма готова к отправке' : 'Заявка отправлена'}</h3>
-      <p>{result.preview ? 'Это локальный предпросмотр. Письмо в мастерскую не отправлялось.' : `Номер заявки: ${result.reference}. Мы свяжемся с вами по указанному контакту, чтобы подтвердить наличие и обсудить покупку.`}</p>
+      <p>{result.preview ? 'Это локальный предпросмотр. Письмо в мастерскую не отправлялось.'
+        : `Номер заявки: ${result.reference}. ` + (commission
+          ? 'Мы свяжемся с вами, чтобы обсудить образ, стоимость и срок написания иконы.'
+          : 'Мы свяжемся с вами по указанному контакту, чтобы подтвердить наличие и обсудить покупку.')}</p>
       <button type="button" className="button button--primary" onClick={onClose}>Готово</button>
     </div> : <form onSubmit={submit} aria-busy={submitting}>
-      <p className="order-dialog__intro">Оставьте контакт — мастерская ответит вам и согласует оплату и доставку. Заявка не резервирует икону автоматически.</p>
+      <p className="order-dialog__intro">{commission
+        ? 'Оставьте контакт и расскажите, какую икону вы хотели бы заказать. Если вы ещё выбираете образ, мы поможем определиться.'
+        : 'Оставьте контакт — мастерская ответит вам и согласует оплату и доставку. Заявка не резервирует икону автоматически.'}</p>
       {session?.preview && <p className="order-dialog__preview">Предпросмотр: письмо не отправляется.</p>}
       <fieldset disabled={submitting}>
         <label htmlFor={`${id}-name`}>Ваше имя<input ref={nameRef} id={`${id}-name`} name="name" autoComplete="name" required maxLength={100} /></label>
         <label htmlFor={`${id}-contact`}>Телефон или email<input id={`${id}-contact`} name="contact" type="text" required maxLength={200} placeholder="+7 … или name@example.ru" autoCapitalize="none" spellCheck={false} /></label>
-        <label htmlFor={`${id}-message`}>Комментарий <span>(необязательно)</span><textarea id={`${id}-message`} name="message" rows={3} maxLength={2000} placeholder="Например, вопрос о доставке или удобное время для звонка" /></label>
+        <label htmlFor={`${id}-message`}>{commission ? 'Пожелания' : 'Комментарий'} <span>(необязательно)</span>
+          <textarea id={`${id}-message`} name="message" rows={3} maxLength={2000} defaultValue={initialMessage}
+            placeholder={commission ? 'Какой образ, какого размера, к какой дате' : 'Например, вопрос о доставке или удобное время для звонка'} />
+        </label>
         <label className="order-dialog__trap" aria-hidden="true">Ваш сайт<input name="website" tabIndex={-1} autoComplete="off" /></label>
         <label className="order-dialog__consent"><input type="checkbox" name="consent" value="yes" required /><span>Согласен на обработку моего имени, контакта и комментария для ответа на заявку, как описано в <a href="/privacy" target="_blank" rel="noopener noreferrer">политике конфиденциальности</a>.</span></label>
       </fieldset>

@@ -102,7 +102,8 @@ export class SiteHeader extends Component {
           <nav id="site-navigation" className={`site-header__nav${isOpen ? ' is-open' : ''}`} aria-label="Основная навигация">
             {[
               ['Главная', '/'],
-              ['Иконы в наличии', '/collection']
+              ['Иконы в наличии', '/collection'],
+              ['Иконы на заказ', '/ikony-na-zakaz']
             ].map(([label, path]) => (
               <a key={path + label} href={path} onClick={(event) => this.follow(event, path)}>
                 {label}

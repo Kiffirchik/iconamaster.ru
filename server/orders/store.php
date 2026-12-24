@@ -45,10 +45,11 @@ function oq_valid_contact($contact) {
     return preg_match('/^\+?[0-9 ()\-]+$/D', $contact) && preg_match('/^[0-9]{7,15}$/D', preg_replace('/\D/', '', $contact));
 }
 function oq_validate($input) {
-    $fields = array('requestId','slug','name','contact','message','consent','website');
+    $commission = isset($input['commission']) && $input['commission'] === true;
+    $fields = array('requestId',$commission ? 'commission' : 'slug','name','contact','message','consent','website');
     if (!is_array($input) || array_diff(array_keys($input), $fields) || array_diff($fields, array_keys($input))) throw new InvalidArgumentException('Обновите форму и попробуйте снова.');
     if (!is_string($input['requestId']) || !preg_match('/^[a-f0-9]{32}$/D', $input['requestId'])) throw new InvalidArgumentException('Обновите форму и попробуйте снова.');
-    if (!is_string($input['slug']) || !preg_match('/^[a-z0-9-]{1,200}$/D', $input['slug'])) throw new InvalidArgumentException('Икона не найдена.');
+    if (!$commission && (!is_string($input['slug']) || !preg_match('/^[a-z0-9-]{1,200}$/D', $input['slug']))) throw new InvalidArgumentException('Икона не найдена.');
     if ($input['consent'] !== true) throw new InvalidArgumentException('Подтвердите согласие на обработку заявки.');
     if ($input['website'] !== '') throw new InvalidArgumentException('Не удалось отправить форму. Свяжитесь с мастерской напрямую.');
     $input['name'] = oq_text($input['name'], 100, false);
@@ -84,14 +85,17 @@ function oq_limit($state, $ip, $now) {
 }
 function oq_mail($to, $subject, $body, $headers) { return @mail($to, $subject, $body, $headers); }
 function oq_notification($recipient, $record, $transport) {
+    $commission = !empty($record['commission']);
+    $title = $commission ? 'Написание иконы на заказ' : $record['icon']['title'];
     $encoding=mb_internal_encoding(); mb_internal_encoding('UTF-8');
-    $subject=mb_encode_mimeheader('Заявка '.$record['reference'].' — '.$record['icon']['title'],'UTF-8','B',"\r\n");
+    $subject=mb_encode_mimeheader('Заявка '.$record['reference'].' — '.$title,'UTF-8','B',"\r\n");
     mb_internal_encoding($encoding);
     $body="Новая заявка на икону\n\nНомер: ".$record['reference']."\nДата (Москва): ".gmdate('d.m.Y H:i',$record['createdAt']+10800)
-        ."\nИкона: ".$record['icon']['title']."\nЦена на сайте: ".$record['icon']['price']
-        ."\nСтраница: https://iconamaster.ru/icons/".$record['icon']['slug']
+        .($commission ? "\n".$title."\nСтраница: https://iconamaster.ru/ikony-na-zakaz"
+            : "\nИкона: ".$title."\nЦена на сайте: ".$record['icon']['price']."\nСтраница: https://iconamaster.ru/icons/".$record['icon']['slug'])
         ."\n\nИмя: ".$record['name']."\nКонтакт: ".$record['contact']."\nКомментарий: ".($record['message']!==''?$record['message']:'Не указан')
-        ."\n\nПокупатель оставил заявку. Наличие, оплату и доставку нужно подтвердить при ответе."
+        .($commission ? "\n\nОбсудите с заказчиком образ, размер, стоимость и срок написания иконы."
+            : "\n\nПокупатель оставил заявку. Наличие, оплату и доставку нужно подтвердить при ответе.")
         ."\nЗаявки также доступны в редакторе: https://iconamaster.ru/corona/admin/orders.php\n";
     $headers="From: Iconamaster <no-reply@iconamaster.ru>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64";
     if (filter_var($record['contact'],FILTER_VALIDATE_EMAIL) !== false) $headers.="\r\nReply-To: ".$record['contact'];
@@ -114,14 +118,18 @@ function oq_accept_locked($root,$state,$input,$ip,$transport) {
         if (!oq_equal($record['fingerprint'],$fingerprint)) throw new InvalidArgumentException('Эта заявка уже сохранена. Закройте форму и откройте её заново для новой заявки.');
         if ($record['notificationAcceptedAt']) return array('ok'=>true,'reference'=>$record['reference']);
     } else {
-        $icons=oq_read($root.'/content/icons.json'); $icon=null;
-        foreach ($icons as $candidate) if ($candidate['slug']===$input['slug'] && !empty($candidate['published'])) { $icon=$candidate; break; }
-        if (!$icon || !isset($icon['availability']) || trim($icon['availability'])!=='В наличии') throw new InvalidArgumentException('Наличие этой иконы нужно уточнить. Свяжитесь с мастерской по телефону или в WhatsApp.');
+        $commission = !empty($input['commission']);
+        if (!$commission) {
+            $icons=oq_read($root.'/content/icons.json'); $icon=null;
+            foreach ($icons as $candidate) if ($candidate['slug']===$input['slug'] && !empty($candidate['published'])) { $icon=$candidate; break; }
+            if (!$icon || !isset($icon['availability']) || trim($icon['availability'])!=='В наличии') throw new InvalidArgumentException('Наличие этой иконы нужно уточнить. Свяжитесь с мастерской по телефону или в WhatsApp.');
+        }
         oq_limit($state,$ip,time());
         $record=array('reference'=>'IM-'.gmdate('Ymd',time()+10800).'-'.strtoupper(substr($input['requestId'],0,8)),
             'createdAt'=>time(),'fingerprint'=>$fingerprint,'name'=>$input['name'],'contact'=>$input['contact'],'message'=>$input['message'],
             'consentVersion'=>'2026-10-08','consentAcceptedAt'=>time(),'notificationAcceptedAt'=>null,
-            'icon'=>array('slug'=>$icon['slug'],'title'=>$icon['title'],'price'=>isset($icon['newPrice']) && !empty($icon['discount']) && $icon['newPrice'] ? $icon['newPrice'].' ₽' : (isset($icon['price'])?$icon['price']:'Цена по запросу')));
+            'commission'=>$commission,
+            'icon'=>$commission ? null : array('slug'=>$icon['slug'],'title'=>$icon['title'],'price'=>isset($icon['newPrice']) && !empty($icon['discount']) && $icon['newPrice'] ? $icon['newPrice'].' ₽' : (isset($icon['price'])?$icon['price']:'Цена по запросу')));
         oq_write($file,$record);
     }
     $contacts=oq_read($root.'/content/contacts.json');

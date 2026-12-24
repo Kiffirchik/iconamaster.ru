@@ -22,6 +22,7 @@ export function CollectionPage({ icons = [], onNavigate }) {
         <p className="eyebrow">Кураторская подборка</p>
         <h1 id="collection-title">Иконы в наличии</h1>
         <p>Собрание произведений мастерской и проверенных икон для личного просмотра и консультации.</p>
+        <a href="/ikony-na-zakaz">Иконы на заказ →</a>
       </section>
       <section className="collection-page__catalog" aria-labelledby="collection-catalog-title">
         <h2 id="collection-catalog-title" className="collection-page__catalog-title">Каталог икон</h2>

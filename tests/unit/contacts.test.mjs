@@ -4,6 +4,14 @@ import test from 'node:test';
 import { siteConfig } from '../../src/data/site-config.js';
 import { buildContactLinks } from '../../src/lib/contacts.js';
 
+test('commission links ask about painting a new icon without naming a stock product', () => {
+  const links = buildContactLinks({ whatsapp: '+79991234567', email: 'test@example.org' }, undefined, 'commission');
+  const text = new URL(links.whatsapp).searchParams.get('text');
+  assert.match(text, /заказать написание иконы/u);
+  assert.equal(new URL(links.email).searchParams.get('body'), text);
+  assert.equal(new URL(links.email).searchParams.get('subject'), 'Написание иконы на заказ');
+});
+
 test('site configuration exposes the canonical workshop identity', () => {
   assert.deepEqual(siteConfig, {
     name: 'Московская иконописная мастерская',

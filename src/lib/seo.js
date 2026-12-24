@@ -156,6 +156,20 @@ function descriptorFor(path, bundle) {
   const canonical = absoluteUrl(path);
   const route = { title: siteConfig.name, description: '', type: 'website', image: null, graph: [] };
 
+  if (path === '/ikony-na-zakaz') {
+    route.title = `Иконы на заказ | ${siteConfig.name}`;
+    route.image = absoluteUrl('/assets/workshop/iconographer-at-work.jpeg');
+    route.description = 'Пишем именные, мерные и венчальные иконы вручную. Посмотрите работы Московской иконописной мастерской и обсудите с нами образ, размер, стоимость и срок.';
+    route.graph.push(localBusiness(bundle?.contacts), {
+      '@type': 'Service',
+      name: 'Написание икон на заказ',
+      url: canonical,
+      provider: { '@id': localBusinessId },
+      description: route.description,
+    });
+    return route;
+  }
+
   if (path === '/privacy') {
     route.title = `Конфиденциальность и cookie | ${siteConfig.name}`;
     route.description = 'Использование данных на iconamaster.ru и настройки Яндекс Метрики.';
@@ -255,7 +269,7 @@ function descriptorFor(path, bundle) {
 }
 
 export function listCanonicalPaths(bundle) {
-  const paths = ['/', '/collection', '/privacy'];
+  const paths = ['/', '/collection', '/ikony-na-zakaz', '/privacy'];
   for (const icon of Array.isArray(bundle?.icons) ? bundle.icons : []) {
     if (isPublished(icon) && icon?.slug) paths.push(`/icons/${icon.slug}`);
   }

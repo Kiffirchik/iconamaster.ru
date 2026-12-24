@@ -200,7 +200,7 @@ test('static build publishes every canonical page with crawlable Russian SEO met
   const publishedArticles = published(bundle.articles);
   const hasVideo = published(bundle.videos).length > 0;
   const hasContacts = Boolean(bundle.contacts);
-  const expectedRouteCount = 3 // Home, collection and privacy.
+  const expectedRouteCount = 4 // Home, collection, commissions and privacy.
     + publishedIcons.length
     + publishedPages.length
     + 1
@@ -214,7 +214,12 @@ test('static build publishes every canonical page with crawlable Russian SEO met
   assert.equal(hasVideo, true, 'current bundle must publish its video page');
   assert.equal(hasContacts, true, 'current bundle must publish its contacts page');
   assert.equal(expectedRouteCount, canonicalPaths.length, 'canonical paths must derive from published bundle records');
-  assert.equal(canonicalPaths.length, 136, 'current bundle must publish 136 canonical routes');
+  assert.equal(canonicalPaths.length, 137, 'current bundle must publish 137 canonical routes');
+  const commission = await readFile(outputPathForRoute('/ikony-na-zakaz'), 'utf8');
+  assert.match(commission, /<h1>Иконы на заказ<\/h1>/u);
+  assert.match(commission, /<button[^>]+>Обсудить заказ<\/button>/u);
+  assert.match(commission, /href="\/measure-icon"/u);
+  assert.match(commission, /href="\/collection"/u);
 
   const canonicalUrls = [];
   for (const pathname of canonicalPaths) {
@@ -236,11 +241,11 @@ test('static build publishes every canonical page with crawlable Russian SEO met
     canonicalUrls.push(url);
   }
 
-  assert.equal(new Set(canonicalUrls).size, 136, 'canonical pages must emit 136 unique canonical URLs');
+  assert.equal(new Set(canonicalUrls).size, expectedRouteCount, 'canonical pages must emit unique canonical URLs');
 
   const sitemap = await readFile(path.join(clientRoot, 'sitemap.xml'), 'utf8');
   const urls = sitemapUrls(sitemap);
-  assert.equal(urls.length, 136, 'sitemap must contain every canonical URL exactly once');
+  assert.equal(urls.length, expectedRouteCount, 'sitemap must contain every canonical URL exactly once');
   assert.deepEqual(new Set(urls), new Set(canonicalUrls));
   for (const alias of Object.keys(bundle.aliases)) {
     assert.ok(!urls.includes(new URL(alias, `${siteUrl}/`).href), `sitemap must not include alias ${alias}`);

@@ -12,6 +12,7 @@ import { buildSeoDescriptor, updateManagedSeo } from './lib/seo.js';
 import { ArticlePage } from './pages/ArticlePage.jsx';
 import { ArticlesPage } from './pages/ArticlesPage.jsx';
 import { CollectionPage } from './pages/CollectionPage.jsx';
+import { CommissionPage } from './pages/CommissionPage.jsx';
 import { ContactsPage } from './pages/ContactsPage.jsx';
 import { ContentPage } from './pages/ContentPage.jsx';
 import { HomePage } from './pages/HomePage.jsx';
@@ -33,6 +34,7 @@ export function NotFoundPage({ onNavigate }) {
 
 export function renderReadyRoute(route, bundle, onNavigate) {
   if (route.name === 'privacy') return <PrivacyPage />;
+  if (route.name === 'commission') return <CommissionPage icons={publishedIcons(bundle)} />;
   if (route.name === 'home') return <HomePage icons={bundle.icons} articles={bundle.articles} onNavigate={onNavigate} />;
   if (route.name === 'collection') return <CollectionPage icons={bundle.icons} onNavigate={onNavigate} />;
   if (route.name === 'icon') {

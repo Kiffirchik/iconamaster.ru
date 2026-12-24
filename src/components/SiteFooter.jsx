@@ -4,6 +4,7 @@ import { useContent } from '../content/ContentProvider.jsx';
 const sections = [
   ['Главная', '/'],
   ['Иконы в наличии', '/collection'],
+  ['Иконы на заказ', '/ikony-na-zakaz'],
   ['Реставрация', '/restoration'],
   ['Расчистка росписей', '/raschistka-hramovyh-rospisey'],
   ['Статьи', '/articles'],
@@ -35,7 +36,8 @@ export function SiteFooter({ onNavigate, route }) {
         </div>
         <div>
           <p className="site-footer__label">Консультация</p>
-          <ConsultationLinks compact whatsappTopic={route?.name === 'page' && route.slug === 'raschistka-hramovyh-rospisey' ? 'murals' : undefined} />
+          <ConsultationLinks compact topic={route?.name === 'commission' ? 'commission' : undefined}
+            whatsappTopic={route?.name === 'page' && route.slug === 'raschistka-hramovyh-rospisey' ? 'murals' : undefined} />
         </div>
         <nav className="site-footer__nav" aria-label="Разделы сайта">
           {sections.map(([label, path]) => (

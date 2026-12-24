@@ -1,5 +1,6 @@
 import { ConsultationLinks } from '../components/ConsultationLinks.jsx';
 import { ContentSections } from '../components/ContentSections.jsx';
+import { OrderRequestButton } from '../components/OrderRequestButton.jsx';
 
 export function ContentPage({ page }) {
   const introduction = page.intro || page.summary || page.description;
@@ -15,7 +16,12 @@ export function ContentPage({ page }) {
       <section className="editorial-page__consultation" aria-labelledby="page-consultation-title">
         <h2 id="page-consultation-title">Обсудить работу с мастерской</h2>
         <p>Расскажите о задаче — мастерская уточнит детали и предложит следующий шаг.</p>
-        <ConsultationLinks />
+        {page.slug === 'measure-icon' ? (
+          <div className="commission__actions">
+            <OrderRequestButton commission label="Заказать мерную икону" initialMessage="Хочу заказать мерную икону." />
+            <ConsultationLinks topic="commission" />
+          </div>
+        ) : <ConsultationLinks />}
       </section>
     </main>
   );

@@ -10,6 +10,11 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 ## Iconamaster prototype constraints
 
+### Commission enquiries
+
+- The workshop paints new icons to order alongside sales of finished works. Keep these paths distinct. The owner approved publication of the reviewed /ikony-na-zakaz page on MTW with the full portrait of the iconographer at work on 24 December 2026. Preserve the separate article photograph.
+- Use only the workshop's confirmed public contact details. Never use a private residential address from an advertising profile as the workshop location.
+
 ### Mobile homepage card spacing — 8 October 2026
 
 - The owner requested matching top and bottom insets inside homepage icon cards on mobile. Do not stretch short cards to the tallest title in the entire catalogue; keep long titles complete and fit the mobile strip to the active card so the gap is not merely moved below it. Preserve desktop layout, filtering and swipe/button/keyboard navigation. Show a local preview before publication.

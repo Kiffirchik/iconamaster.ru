@@ -4,12 +4,17 @@ export function buildContactLinks(contacts = {}, iconTitle, intent = 'consultati
   const email = String(contacts.email || '').trim();
   const viewing = intent === 'viewing';
   const murals = intent === 'murals';
-  const subject = murals
+  const commission = intent === 'commission';
+  const subject = commission
+    ? 'Написание иконы на заказ'
+    : murals
     ? 'Консультация по расчистке настенных храмовых росписей'
     : viewing
     ? `Личный просмотр${iconTitle ? ` иконы «${iconTitle}»` : ' икон мастерской'}`
     : iconTitle ? `Консультация об иконе «${iconTitle}»` : 'Консультация в иконописной мастерской';
-  const body = murals
+  const body = commission
+    ? 'Здравствуйте! Хочу заказать написание иконы. Подскажите, пожалуйста, стоимость и сроки.'
+    : murals
     ? 'Здравствуйте! Нужна консультация по расчистке настенных храмовых росписей.'
     : viewing
     ? `Здравствуйте! Хочу назначить личный просмотр${iconTitle ? ` иконы «${iconTitle}»` : ' икон мастерской'}.`

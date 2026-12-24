@@ -14,6 +14,7 @@ export function parseRoute(pathname, aliases = {}) {
 
   if (canonicalPath === '/') return { name: 'home' };
   if (canonicalPath === '/collection') return { name: 'collection' };
+  if (canonicalPath === '/ikony-na-zakaz') return { name: 'commission' };
   if (canonicalPath === '/articles') return { name: 'articles' };
   if (canonicalPath === '/video') return { name: 'video' };
   if (canonicalPath === '/contacts') return { name: 'contacts' };

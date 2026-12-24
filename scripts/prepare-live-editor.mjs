@@ -75,7 +75,7 @@ export async function prepareLiveEditor(distRoot = path.join(root, 'dist/client'
   const icons = JSON.parse(await readFile(path.join(content, 'icons.json'), 'utf8'));
   const articles = JSON.parse(await readFile(path.join(content, 'articles.json'), 'utf8'));
   const aliases = JSON.parse(await readFile(path.join(content, 'aliases.json'), 'utf8'));
-  const paths = ['/', '/collection', '/articles', ...icons.filter(x=>x.published !== false).map(x=>`/icons/${x.slug}`), ...articles.filter(x=>x.published !== false).map(x=>`/articles/${x.slug}`)];
+  const paths = ['/', '/collection', '/ikony-na-zakaz', '/articles', ...icons.filter(x=>x.published !== false).map(x=>`/icons/${x.slug}`), ...articles.filter(x=>x.published !== false).map(x=>`/articles/${x.slug}`)];
   const templatesRoot = path.join(distRoot, '.live-templates');
   await mkdir(templatesRoot, {recursive:true});
   for (const route of paths) {
