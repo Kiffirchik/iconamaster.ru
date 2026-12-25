@@ -248,6 +248,19 @@ function descriptorFor(path, bundle) {
   if (pageMatch) {
     const page = findPublished(bundle?.pages, pageMatch[1]);
     if (!page) return null;
+    if (page.slug === 'restoration') {
+      route.title = `Реставрация икон | ${siteConfig.name}`;
+      route.image = absoluteUrl('/assets/restoration/archangel-before-after.jpeg');
+      route.description = 'Реставрация старинных и семейных икон в Московской области. Сравните фотографии до и после работы. Пришлите снимки своей иконы, чтобы обсудить стоимость и сроки.';
+      route.graph.push(localBusiness(bundle?.contacts), {
+        '@type': 'Service',
+        name: 'Реставрация икон',
+        url: canonical,
+        provider: { '@id': localBusinessId },
+        description: route.description,
+      });
+      return route;
+    }
     route.title = `${normalizeText(page.title)} | ${siteConfig.name}`;
     const fallback = path === '/kiots'
       ? 'Фотогалерея мастерской с примерами киотов для икон и декоративной резьбы.'

@@ -16,6 +16,8 @@ const sections = [
 export function SiteFooter({ onNavigate, route }) {
   const { bundle } = useContent();
   const address = bundle?.contacts?.address;
+  const topic = route?.name === 'commission' ? 'commission'
+    : route?.name === 'page' && route.slug === 'restoration' ? 'restoration' : undefined;
 
   function follow(event, path) {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
@@ -36,7 +38,7 @@ export function SiteFooter({ onNavigate, route }) {
         </div>
         <div>
           <p className="site-footer__label">Консультация</p>
-          <ConsultationLinks compact topic={route?.name === 'commission' ? 'commission' : undefined}
+          <ConsultationLinks compact topic={topic}
             whatsappTopic={route?.name === 'page' && route.slug === 'raschistka-hramovyh-rospisey' ? 'murals' : undefined} />
         </div>
         <nav className="site-footer__nav" aria-label="Разделы сайта">

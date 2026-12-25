@@ -1,8 +1,11 @@
 import { ConsultationLinks } from '../components/ConsultationLinks.jsx';
 import { ContentSections } from '../components/ContentSections.jsx';
 import { OrderRequestButton } from '../components/OrderRequestButton.jsx';
+import { RestorationPage } from './RestorationPage.jsx';
 
 export function ContentPage({ page }) {
+  if (page.slug === 'restoration') return <RestorationPage page={page} />;
+
   const introduction = page.intro || page.summary || page.description;
 
   return (

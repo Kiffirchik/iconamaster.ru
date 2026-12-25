@@ -5,14 +5,19 @@ export function buildContactLinks(contacts = {}, iconTitle, intent = 'consultati
   const viewing = intent === 'viewing';
   const murals = intent === 'murals';
   const commission = intent === 'commission';
-  const subject = commission
+  const restoration = intent === 'restoration';
+  const subject = restoration
+    ? 'Реставрация иконы'
+    : commission
     ? 'Написание иконы на заказ'
     : murals
     ? 'Консультация по расчистке настенных храмовых росписей'
     : viewing
     ? `Личный просмотр${iconTitle ? ` иконы «${iconTitle}»` : ' икон мастерской'}`
     : iconTitle ? `Консультация об иконе «${iconTitle}»` : 'Консультация в иконописной мастерской';
-  const body = commission
+  const body = restoration
+    ? 'Здравствуйте! Хочу обсудить реставрацию иконы. Могу прислать фотографии и размеры.'
+    : commission
     ? 'Здравствуйте! Хочу заказать написание иконы. Подскажите, пожалуйста, стоимость и сроки.'
     : murals
     ? 'Здравствуйте! Нужна консультация по расчистке настенных храмовых росписей.'

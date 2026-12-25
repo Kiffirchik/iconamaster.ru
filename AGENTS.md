@@ -10,6 +10,12 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 ## Iconamaster prototype constraints
 
+### Restoration preview — issue #2
+
+- Keep the existing /restoration address. Lead with the workshop's icon comparison and a photo enquiry, and keep the material about wall paintings separate. Show a local preview before any publication.
+- On 25 December 2026 the owner approved the reviewed restoration page for MTW publication and requested closing #2 after verification. Prepare restoration advertising separately from the other icon campaigns.
+- Record agreed findings in the parent GitHub issue and track implementation in linked issues. Keep financial and personal information out of GitHub. Close issues after approved completion.
+
 ### Commission enquiries
 
 - The workshop paints new icons to order alongside sales of finished works. Keep these paths distinct. The owner approved publication of the reviewed /ikony-na-zakaz page on MTW with the full portrait of the iconographer at work on 24 December 2026. Preserve the separate article photograph.
